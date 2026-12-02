@@ -1,8 +1,4 @@
-/**
- * Round Robin con Bloqueos
- * Expropiativo por Quantum (Q): cada proceso recibe hasta Q ciclos continuos.
- * Si consume su quantum sin bloquearse ni terminar, vuelve al final de la cola.
- */
+
 Planificador.registrar({
   id: 'RR',
   nombre: 'Round Robin',

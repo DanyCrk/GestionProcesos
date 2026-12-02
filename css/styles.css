@@ -7,7 +7,7 @@ body {
   background: #f3f4f6;
   color: #1f2937;
 }
-header { background: #1e3a8a; color: #fff; padding: 18px 24px; }
+header { background: #dbac12; color: #fff; padding: 18px 24px; }
 header h1 { margin: 0 0 4px; font-size: 1.4rem; }
 header p { margin: 0; opacity: .85; font-size: .9rem; }
 
@@ -16,7 +16,7 @@ main { max-width: 1200px; margin: 20px auto; padding: 0 16px; }
   background: #fff; border-radius: 10px; padding: 18px 20px;
   margin-bottom: 16px; box-shadow: 0 1px 3px rgba(0,0,0,.1);
 }
-h2 { margin-top: 0; font-size: 1.15rem; color: #1e3a8a; border-bottom: 1px solid #e5e7eb; padding-bottom: 8px; }
+h2 { margin-top: 0; font-size: 1.15rem; color: #000000; border-bottom: 1px solid #e5e7eb; padding-bottom: 8px; }
 h3 { font-size: 1rem; margin: 16px 0 8px; color: #374151; }
 
 .mem-grid {
@@ -35,7 +35,7 @@ td input { width: 100%; min-width: 55px; max-width: 105px; padding: 4px; text-al
 td input.nombre-prog { max-width: 120px; text-align: left; }
 tfoot td, .promedio td { font-weight: 700; background: #f9fafb; }
 
-.col-destacada { background: #fef08a !important; font-weight: 700; color: #854d0e; }
+.col-destacada { background: #ee7a7a !important; font-weight: 700; color: #000000; }
 .alerta-ram {
   margin-top: 10px; padding: 10px 14px; border-radius: 6px;
   background: #fee2e2; color: #991b1b; border: 1px solid #f87171; font-weight: 600;
@@ -49,8 +49,8 @@ button {
   border-radius: 6px; cursor: pointer; font-size: .9rem; font-weight: 500;
 }
 button:hover { background: #f3f4f6; }
-button.primario { background: #2563eb; color: #fff; border-color: #2563eb; }
-button.primario:hover { background: #1d4ed8; }
+button.primario { background: #eba625; color: #fff; border-color: #2563eb; }
+button.primario:hover { background: #d8971d; }
 .quitar { color: #b91c1c; padding: 4px 8px; }
 
 .scroll { overflow-x: auto; margin-bottom: 8px; }
@@ -93,7 +93,7 @@ button.primario:hover { background: #1d4ed8; }
   color: #6b7280; border-bottom: 3px solid transparent; margin-bottom: -2px; border-radius: 6px 6px 0 0;
 }
 .tab:hover { background: #f3f4f6; }
-.tab.activa { color: #2563eb; border-bottom-color: #2563eb; }
+.tab.activa { color: #eb9525; border-bottom-color: #2563eb; }
 .descripcion { color: #4b5563; font-size: .9rem; margin: 0 0 12px; }
 
 td.mejor { background: #dcfce7; color: #166534; font-weight: 700; }

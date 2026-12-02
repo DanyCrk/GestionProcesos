@@ -1,8 +1,4 @@
-/**
- * SRTF (Shortest Remaining Time First) con Bloqueos
- * Expropiativo: en cada ciclo evalúa todos los procesos listos y ejecuta
- * el de menor tiempo restante. Genera también la tabla de tiempo restante.
- */
+
 Planificador.registrar({
   id: 'SRTF',
   nombre: 'SRTF',

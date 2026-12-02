@@ -1,9 +1,4 @@
-/**
- * Núcleo del simulador ciclo a ciclo.
- * Soporta llegadas, ráfagas de CPU, hasta 3 bloqueos por proceso
- * (disparados al alcanzar 'llegada' unidades de ejecución acumulada)
- * y registro de estados por ciclo: 'inactivo' | 'listo' | 'ejecutando' | 'bloqueado' | 'terminado'.
- */
+
 const Planificador = (() => {
   const registro = {};
   const orden = [];
@@ -30,8 +25,7 @@ const Planificador = (() => {
         .filter(b => b.llegada > 0 && b.duracion > 0)
         .map(b => ({ ...b, disparado: false })),
       bloqueoRestante: 0,
-      estado: 'inactivo', // inactivo | listo | ejecutando | bloqueado | terminado
-      primerCpu: null,
+      estado: 'inactivo', 
       instanteFin: null,
       estadosPorCiclo: [],
       restantePorCiclo: []
@@ -42,14 +36,6 @@ const Planificador = (() => {
     return a.llegada - b.llegada || a.id - b.id;
   }
 
-  /**
-   * Motor común de simulación unidad por unidad de tiempo.
-   * Recibe un controlador del algoritmo con hooks:
-   * - onLlegada(p, t)
-   * - onDesbloqueo(p, t)
-   * - elegirSiguiente(listos, actual, t) -> proceso o null
-   * - postCiclo(actual, t)
-   */
   function correrMotor(procesos, hooks) {
     let t = 0;
     let terminados = 0;

@@ -1,8 +1,4 @@
-/**
- * SJF (Shortest Job First) con Bloqueos
- * No expropiativo: mantiene el proceso en CPU hasta que termine o se bloquee.
- * Al quedar libre la CPU, selecciona el proceso listo con menor tiempo restante (o ráfaga).
- */
+
 Planificador.registrar({
   id: 'SJF',
   nombre: 'SJF',

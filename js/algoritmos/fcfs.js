@@ -1,8 +1,3 @@
-/**
- * FCFS (First Come, First Served) con Bloqueos
- * No expropiativo mientras el proceso no se bloquee ni termine.
- * Cuando regresa de un bloqueo, se encola al final de la cola FIFO.
- */
 Planificador.registrar({
   id: 'FCFS',
   nombre: 'FCFS',
