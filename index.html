@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Simulador de Planificación de Procesos y Memoria</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header>
+    <h1>Simulador de Planificación de CPU y Gestión de Memoria</h1>
+    <p>FCFS · SJF · SRTF · Round Robin</p>
+  </header>
+
+  <main>
+    <!-- Sección 1: Generalidades de Memoria y Programas Instalados -->
+    <section class="card">
+      <h2>Generalidades de Memoria y Programas Instalados</h2>
+      <div class="mem-grid">
+        <div class="mem-box">
+          <h3>RAM Total del Sistema</h3>
+          <table class="tabla-compacta">
+            <thead>
+              <tr><th>MiB</th><th>KiB</th><th>Bytes</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><input type="number" id="ramMiB" value="16" min="1" step="1"></td>
+                <td id="ramKiB">16.384</td>
+                <td id="ramBytes">16.777.216</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="mem-box">
+          <h3>Sobrecarga por Proceso (Bytes)</h3>
+          <table class="tabla-compacta">
+            <tbody>
+              <tr>
+                <th>Tamaño encabezado .exe</th>
+                <td><input type="number" id="tamHeader" value="2544" min="0"></td>
+              </tr>
+              <tr>
+                <th>Pila (.stack)</th>
+                <td><input type="number" id="tamStack" value="65536" min="0"></td>
+              </tr>
+              <tr>
+                <th>Montículo (.heap)</th>
+                <td><input type="number" id="tamHeap" value="131072" min="0"></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <h3>Programas Instalados</h3>
+      <div class="scroll">
+        <table id="tablaProgramas">
+          <thead>
+            <tr>
+              <th>Proceso</th>
+              <th>Nombre</th>
+              <th>Tamaño disco</th>
+              <th>RAM inicial</th>
+              <th>.text</th>
+              <th>.data</th>
+              <th>.bss</th>
+              <th class="col-destacada">RAM a USAR</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+          <tfoot>
+            <tr>
+              <td colspan="7" style="text-align: right;">Total RAM requerida por todos los procesos:</td>
+              <td id="totalRamUsar" class="col-destacada">0</td>
+              <td></td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+      <div id="alertaRam" class="alerta-ram" hidden></div>
+    </section>
+
+    <!-- Sección 2: Tiempos de Simulación -->
+    <section class="card">
+      <h2>Tiempos Simulación</h2>
+      <div class="scroll">
+        <table id="tablaEntrada">
+          <thead>
+            <tr>
+              <th rowspan="2">Proceso</th>
+              <th rowspan="2">Instante de llegada (Ii)</th>
+              <th rowspan="2">Ejecución (t)</th>
+              <th colspan="2">Bloqueo 1</th>
+              <th colspan="2">Bloqueo 2</th>
+              <th colspan="2">Bloqueo 3</th>
+            </tr>
+            <tr>
+              <th>Llegada</th><th>Duración</th>
+              <th>Llegada</th><th>Duración</th>
+              <th>Llegada</th><th>Duración</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <div class="acciones">
+        <button id="btnAgregar">+ Agregar proceso</button>
+        <button id="btnEjemplo">Cargar ejemplo del taller</button>
+        <button id="btnLimpiar">Limpiar</button>
+        <button id="btnSimular" class="primario">Simular todos los algoritmos</button>
+      </div>
+    </section>
+
+    <!-- Sección 3: Resultados por Algoritmo -->
+    <section id="resultados" class="card" hidden>
+      <nav id="tabs" class="tabs"></nav>
+      <div id="paneles"></div>
+    </section>
+  </main>
+
+  <script src="js/nucleo.js"></script>
+  <script src="js/algoritmos/fcfs.js"></script>
+  <script src="js/algoritmos/sjf.js"></script>
+  <script src="js/algoritmos/srtf.js"></script>
+  <script src="js/algoritmos/rr.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

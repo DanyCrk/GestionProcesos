@@ -1,0 +1,100 @@
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  background: #f3f4f6;
+  color: #1f2937;
+}
+header { background: #1e3a8a; color: #fff; padding: 18px 24px; }
+header h1 { margin: 0 0 4px; font-size: 1.4rem; }
+header p { margin: 0; opacity: .85; font-size: .9rem; }
+
+main { max-width: 1200px; margin: 20px auto; padding: 0 16px; }
+.card {
+  background: #fff; border-radius: 10px; padding: 18px 20px;
+  margin-bottom: 16px; box-shadow: 0 1px 3px rgba(0,0,0,.1);
+}
+h2 { margin-top: 0; font-size: 1.15rem; color: #1e3a8a; border-bottom: 1px solid #e5e7eb; padding-bottom: 8px; }
+h3 { font-size: 1rem; margin: 16px 0 8px; color: #374151; }
+
+.mem-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 16px;
+  margin-bottom: 12px;
+}
+.mem-box { background: #f9fafb; padding: 12px; border-radius: 8px; border: 1px solid #e5e7eb; }
+.mem-box h3 { margin-top: 0; }
+
+table { border-collapse: collapse; width: 100%; font-size: .88rem; }
+th, td { padding: 6px 8px; border: 1px solid #d1d5db; text-align: center; }
+th { background: #f3f4f6; font-weight: 600; }
+td input { width: 100%; min-width: 55px; max-width: 105px; padding: 4px; text-align: center; border: 1px solid #d1d5db; border-radius: 4px; }
+td input.nombre-prog { max-width: 120px; text-align: left; }
+tfoot td, .promedio td { font-weight: 700; background: #f9fafb; }
+
+.col-destacada { background: #fef08a !important; font-weight: 700; color: #854d0e; }
+.alerta-ram {
+  margin-top: 10px; padding: 10px 14px; border-radius: 6px;
+  background: #fee2e2; color: #991b1b; border: 1px solid #f87171; font-weight: 600;
+}
+
+.acciones { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 14px; }
+label { display: flex; align-items: center; font-size: .9rem; gap: 8px; font-weight: 600; }
+input[type=number] { padding: 6px 8px; border: 1px solid #d1d5db; border-radius: 6px; }
+button {
+  padding: 8px 14px; border: 1px solid #d1d5db; background: #fff;
+  border-radius: 6px; cursor: pointer; font-size: .9rem; font-weight: 500;
+}
+button:hover { background: #f3f4f6; }
+button.primario { background: #2563eb; color: #fff; border-color: #2563eb; }
+button.primario:hover { background: #1d4ed8; }
+.quitar { color: #b91c1c; padding: 4px 8px; }
+
+.scroll { overflow-x: auto; margin-bottom: 8px; }
+
+/* Leyenda de colores */
+.leyenda { display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 10px; font-size: .85rem; }
+.leyenda-item { display: flex; align-items: center; gap: 6px; }
+.muestra-color { width: 16px; height: 16px; border: 1px solid #9ca3af; display: inline-block; }
+.bg-ejecutando { background-color: #00b050 !important; color: #fff; font-weight: 700; }
+.bg-bloqueado { background-color: #ff0000 !important; color: #fff; font-weight: 700; }
+.bg-listo { background-color: #d9d9d9 !important; color: #1f2937; }
+.bg-inactivo { background-color: #ffffff !important; }
+
+/* Diagrama de Gantt tipo matriz por proceso */
+.tabla-gantt { border-collapse: collapse; width: max-content; font-size: .78rem; }
+.tabla-gantt th, .tabla-gantt td {
+  min-width: 24px; height: 26px; padding: 0; border: 1px solid #e5e7eb; text-align: center;
+}
+.tabla-gantt th.col-proc {
+  position: sticky; left: 0; background: #f3f4f6; z-index: 2; min-width: 45px; font-weight: 700;
+}
+.tabla-gantt th.col-ciclo { background: #f9fafb; font-weight: 500; color: #4b5563; }
+
+/* Tabla SRTF de tiempo restante */
+.tabla-srtf { border-collapse: collapse; width: max-content; font-size: .8rem; }
+.tabla-srtf th, .tabla-srtf td {
+  min-width: 28px; height: 28px; padding: 2px 4px; border: 1px solid #cbd5e1; text-align: center;
+}
+.tabla-srtf th.col-proc {
+  position: sticky; left: 0; background: #f3f4f6; z-index: 2; min-width: 45px; font-weight: 700;
+}
+.srtf-ejecutando { background-color: #00b050; color: #000; font-weight: 700; }
+.srtf-bloqueado { background-color: #ff0000; color: #000; font-weight: 700; }
+.srtf-listo { background-color: #ffffff; color: #1f2937; }
+
+/* Pestañas */
+.tabs { display: flex; flex-wrap: wrap; gap: 4px; border-bottom: 2px solid #e5e7eb; margin-bottom: 16px; }
+.tab {
+  border: none; background: none; padding: 10px 16px; font-weight: 600;
+  color: #6b7280; border-bottom: 3px solid transparent; margin-bottom: -2px; border-radius: 6px 6px 0 0;
+}
+.tab:hover { background: #f3f4f6; }
+.tab.activa { color: #2563eb; border-bottom-color: #2563eb; }
+.descripcion { color: #4b5563; font-size: .9rem; margin: 0 0 12px; }
+
+td.mejor { background: #dcfce7; color: #166534; font-weight: 700; }
+.nota { font-size: .8rem; color: #6b7280; margin-top: 8px; }
